@@ -19,8 +19,9 @@ export function createToolbarTint() {
     if (!source?.isConnected || !toolbar?.isConnected) { clear(); return; }
     const style = getComputedStyle(source);
     const branded = source.className.includes('header_branded');
-    const color = style.getPropertyValue(branded ? '--entity-branding-gradient-color-from' : '--average-color-background').trim();
-    // Missing variable means the native neutral fallback, which must remain untouched.
+    // The liked playlist has no artwork-derived color. Its native gradient uses the theme fallback.
+    const color = branded ? style.getPropertyValue('--entity-branding-gradient-color-from').trim() :
+      style.getPropertyValue('--average-color-background').trim() || style.getPropertyValue('--ym-background-color-secondary-enabled-blur').trim();
     if (!color || !CSS.supports('color', color) || color === 'transparent' ||
         style.display === 'none' || style.visibility === 'hidden' ||
         Number(style.opacity) === 0 || style.backgroundImage === 'none') { clear(); return; }

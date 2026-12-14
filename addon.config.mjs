@@ -1,11 +1,12 @@
 export default {
   "id": "spotglass-ogressar",
   "name": "SpotGlass",
-  "version": "1.0.0",
+  "version": "1.2.5",
   "author": "ogressar",
-  "description": "Оформление Яндекс Музыки в стиле Spotify: адаптивные панели, закреплённые плейлисты, очередь воспроизведения, синхронные тексты и LRCLIB. На основе официального шаблона WebHost.",
-  "image": "",
-  "banner": "",
+  "description": "Трёхколоночное оформление Яндекс Музыки с компактной медиатекой, цветной главной и панелью текущего трека.",
+  "image": "image.png",
+  "banner": "banner.png",
+  "libraryLogo": "libraryLogo.png",
   "tags": [
     "interface",
     "dark",

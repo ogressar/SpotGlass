@@ -1,0 +1,191 @@
+/* Discovery keeps the native shelves, section links, and promotional cards. */
+@media (min-width: 1000px) {
+  html[data-spotglass="on"][data-sg-chrome="true"] :is(
+    [class^="CommonLayout_content__"], [class*=" CommonLayout_content__"]
+  ):has(:is([class^="LandingPage_root__"], [class*=" LandingPage_root__"])) {
+    --sg-home-start: #304f69;
+    --sg-home-mid: #233040;
+    --sg-home-end: #121212;
+    --sg-home-pad: clamp(18px, 1.8vw, 28px);
+
+    & > #spotglass-toolbar {
+      background: var(--sg-home-start);
+      border-block-end: 0;
+    }
+
+    & :is([class^="StickyHeader_container_scrolling__"], [class*=" StickyHeader_container_scrolling__"]) {
+      background-color: var(--sg-home-start);
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+
+    & :is([class^="StickyHeader_backdrop__"], [class*=" StickyHeader_backdrop__"]) {
+      background: none;
+      backdrop-filter: none;
+    }
+
+    & :is([class^="LandingPage_root__"], [class*=" LandingPage_root__"]) {
+      background:
+        linear-gradient(180deg, var(--sg-home-start), var(--sg-home-mid) 12rem, var(--sg-home-end) 28rem);
+      background-repeat: no-repeat;
+      background-color: var(--sg-home-end);
+    }
+
+    & :is([class^="LandingPage_header__"], [class*=" LandingPage_header__"]) {
+      padding-inline: var(--sg-home-pad);
+      padding-block-start: clamp(16px, 2.1vw, 28px);
+      padding-block-end: clamp(10px, 1.1vw, 16px);
+    }
+
+    & :is([class^="LandingPage_title__"], [class*=" LandingPage_title__"]) {
+      color: #f1f7fb;
+      letter-spacing: -.025em;
+    }
+
+    & #spotglass-shortcuts:not(:empty) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 0 var(--sg-home-pad) clamp(16px, 2vw, 26px);
+    }
+
+    /* The feed retains its previous row measurement if a virtual item is zero-height. */
+    & :is([class^="VirtualizedSkeletonBlock_root__"], [class*=" VirtualizedSkeletonBlock_root__"]):has(
+      > :is([class^="LikesAndHistory_root__"], [class*=" LikesAndHistory_root__"]):only-child
+    ) {
+      min-block-size: 1px;
+    }
+    & :is([class^="LikesAndHistory_root__"], [class*=" LikesAndHistory_root__"]) {
+      display: none;
+    }
+  }
+}
+
+html[data-spotglass="on"] #spotglass-pins-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+@media (max-width: 1250px) {
+  html[data-spotglass="on"] #spotglass-pins-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+html[data-spotglass="on"] #spotglass-pins-grid .sg-feature-card {
+  --sg-feature-art-size: clamp(46px, 4.3vw, 58px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+  padding: 0 12px 0 0;
+  border: 0;
+  border-radius: 5px;
+  color: #f3f7fa;
+  background: #ffffff13;
+  font: 650 13px/1.35 "Segoe UI", sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+
+html[data-spotglass="on"] #spotglass-pins-grid .sg-feature-card:hover {
+  border-color: #c7ecea48;
+  background: #ffffff1d;
+}
+
+html[data-spotglass="on"] #spotglass-shortcuts button:focus-visible {
+  outline: 2px solid #a5e3db;
+  outline-offset: 2px;
+}
+
+html[data-spotglass="on"] #spotglass-pins-grid .sg-feature-art {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--sg-feature-art-size);
+  inline-size: var(--sg-feature-art-size);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0;
+  color: #d3ebe5;
+  background: linear-gradient(140deg, #527d8b, #26394f 65%, #31465d);
+}
+
+html[data-spotglass="on"] #spotglass-pins-grid .sg-feature-card:nth-child(3n + 2) .sg-feature-art {
+  background: linear-gradient(140deg, #6c657c, #3d3d5a 65%, #40536b);
+}
+
+html[data-spotglass="on"] #spotglass-pins-grid .sg-feature-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html[data-spotglass="on"] #spotglass-pins-grid .sg-feature-art svg {
+  width: 40%;
+  height: 40%;
+}
+
+html[data-spotglass="on"] #spotglass-pins-grid .sg-feature-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-spotglass="on"] #spotglass-shortcuts .sg-recent {
+  width: 100%;
+  min-width: 0;
+  margin-top: clamp(8px, 1.3vw, 20px);
+  color: #fff;
+}
+html[data-spotglass="on"] #spotglass-shortcuts .sg-recent h2 {
+  margin: 0 0 12px;
+  font: 700 clamp(18px, 1.45vw, 26px)/1.2 "Segoe UI", sans-serif;
+  letter-spacing: -.025em;
+}
+html[data-spotglass="on"] #spotglass-shortcuts .sg-recent-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 7 * 12px) / 8);
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+html[data-spotglass="on"] #spotglass-shortcuts .sg-recent-row::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 1650px) {
+  html[data-spotglass="on"] #spotglass-shortcuts .sg-recent-row {grid-auto-columns: max(112px, calc((100% - 5 * 12px)/6));}
+}
+html[data-spotglass="on"] #spotglass-shortcuts .sg-recent-track {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #ffffff07;
+  color: #f5f5f5;
+  text-align: start;
+  font: 600 14px/1.4 "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+html[data-spotglass="on"] #spotglass-shortcuts .sg-recent-track:hover {background: #ffffff15;}
+html[data-spotglass="on"] #spotglass-shortcuts .sg-recent-track img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #282828;
+  margin-bottom: 8px;
+}
+html[data-spotglass="on"] #spotglass-shortcuts .sg-recent-track :is(strong, span) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-spotglass="on"] #spotglass-shortcuts .sg-recent-track span {font-size: 12px; font-weight: 400; color: #b3b3b3;}
+html[data-spotglass="on"] #spotglass-pins-grid .sg-wave-launch .sg-feature-art {background: #254e46; color: #a8ead6;}

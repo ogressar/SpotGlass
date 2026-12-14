@@ -1,9 +1,9 @@
 {
   "name": "spotglass-webhost",
-  "version": "1.0.0",
+  "version": "1.2.5",
   "private": true,
   "type": "module",
-  "description": "SpotGlass — Spotify-inspired Yandex Music interface for PulseSync WebHost",
+  "description": "SpotGlass theme and companion panels for PulseSync WebHost",
   "scripts": {
     "dev": "node ./scripts/dev-build.mjs",
     "build": "node ./node_modules/vite/bin/vite.js build",

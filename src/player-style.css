@@ -1,0 +1,279 @@
+/* Desktop footer. The host owns the controls, hitboxes and playback state. */
+html[data-spotglass="on"] :is(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+) {
+  --sg-player-accent: #e6e6e6;
+  --sg-player-basin: #080808;
+  --player-average-color-background: var(--sg-player-basin);
+  --ym-slider-color-primary-progress: var(--sg-player-accent);
+  background-color: var(--sg-player-basin) !important;
+}
+
+html[data-spotglass="on"] :where(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+) :is(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_player__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_player__"]
+) {
+  border-color: transparent;
+  border-radius: 0;
+}
+
+html[data-spotglass="on"] :where(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+) :is(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_cover__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_cover__"]
+) {
+  border-radius: 8px;
+}
+
+html[data-spotglass="on"] :where(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+) :is(
+  [class^="BaseSonataControlsDesktop_sonataButton__"], [class*=" BaseSonataControlsDesktop_sonataButton__"]
+):has(:is(
+  [class^="BaseSonataControlsDesktop_playButtonIcon__"], [class*=" BaseSonataControlsDesktop_playButtonIcon__"]
+)):not(:disabled) {
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-spotglass="on"] :where(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+) :is(
+  [class^="BaseSonataControlsDesktop_sonataButton__"], [class*=" BaseSonataControlsDesktop_sonataButton__"]
+):not(:disabled):focus-visible {
+  outline: 2px solid var(--sg-player-accent, #93e5b7);
+  outline-offset: 3px;
+}
+
+/* Keep both native progress layers. The broad tint is subtle and the narrow rail stays visible. */
+html[data-spotglass="on"] :is(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+) :is(
+  [class^="ChangeTimecodeBackground_backgroundProgressbar__"], [class*=" ChangeTimecodeBackground_backgroundProgressbar__"]
+)::before {
+  background-color: color-mix(in srgb, var(--sg-player-accent) 19%, var(--sg-player-basin));
+}
+
+html[data-spotglass="on"] :is(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+) :is(
+  [class^="ChangeTimecodeBackground_progressbar__"], [class*=" ChangeTimecodeBackground_progressbar__"],
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_progressBar__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_progressBar__"]
+) {
+  background-color: #33433a;
+  opacity: 1;
+}
+
+html[data-spotglass="on"] :is(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+) :is(
+  [class^="ChangeTimecodeBackground_progressbar__"], [class*=" ChangeTimecodeBackground_progressbar__"],
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_progressBar__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_progressBar__"]
+)::before,
+html[data-spotglass="on"] :is(
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+) :is(
+  [class^="ChangeTimecodeBackground_thumb__"], [class*=" ChangeTimecodeBackground_thumb__"],
+  [class^="PlayerBarDesktopWithBackgroundProgressBar_thumb__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_thumb__"]
+) {
+  background-color: var(--sg-player-accent);
+}
+
+/* Dock the native slider, thumb and timecode as a unit below the transport
+   controls. Branded or disabled seek modes retain their host placement. */
+@media (min-width: 1180px) {
+  html[data-spotglass="on"] :is(
+    [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+  ):has(
+    > :is([class^="PlayerBarDesktopWithBackgroundProgressBar_playerBar__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_playerBar__"])
+    > :is([class^="ChangeTimecodeBackground_root__"], [class*=" ChangeTimecodeBackground_root__"])
+    > input[type="range"]:enabled
+  ):not(:has(
+    :is([class^="ChangeTimecodeBackground_brandedThumb__"], [class*=" ChangeTimecodeBackground_brandedThumb__"])
+  )) {
+    block-size: max(var(--player-bar-height, 5rem), 5rem);
+
+    & :is([class^="PlayerBarDesktopWithBackgroundProgressBar_player__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_player__"]) {
+      --player-cover-size: 3.25rem;
+      block-size: 100%;
+    }
+
+    & :is([class^="PlayerBarDesktopWithBackgroundProgressBar_sonata__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_sonata__"]) {
+      align-self: flex-start;
+      margin-block-start: .35rem;
+    }
+
+    & :is([class^="ChangeTimecodeBackground_root__"], [class*=" ChangeTimecodeBackground_root__"]) {
+      position: absolute;
+      z-index: 2;
+      inset-block-end: .9rem;
+      inset-inline: 0;
+      margin-inline: auto;
+      inline-size: min(38%, 39rem);
+      block-size: .22rem;
+      --ym-controls-color-primary-default-enabled: var(--sg-player-accent);
+
+      & > :is([class^="ChangeTimecodeBackground_progressbar__"], [class*=" ChangeTimecodeBackground_progressbar__"]),
+      & > :is([class^="ChangeTimecodeBackground_progressbar__"], [class*=" ChangeTimecodeBackground_progressbar__"])::before {
+        block-size: 100%;
+        border-radius: 999px;
+      }
+
+      & > :is([class^="ChangeTimecodeBackground_progressbar__"], [class*=" ChangeTimecodeBackground_progressbar__"]) {
+        background-color: #3c4652;
+      }
+
+      & > :is([class^="ChangeTimecodeBackground_thumb__"], [class*=" ChangeTimecodeBackground_thumb__"]) {
+        inset-block-start: calc((.22rem - var(--size-thumb)) / 2);
+      }
+
+      & > :is([class^="TimecodeGroup_timecode__"], [class*=" TimecodeGroup_timecode__"]) {
+        inset-block-start: 50%;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: #aab7c3;
+        opacity: 1;
+        filter: none;
+        transform: translateY(-50%);
+        transition: none;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      & > :is([class^="TimecodeGroup_timecode_current__"], [class*=" TimecodeGroup_timecode_current__"]) {
+        inset-inline: auto calc(100% + .6rem);
+      }
+
+      & > :is([class^="TimecodeGroup_timecode_end__"], [class*=" TimecodeGroup_timecode_end__"]) {
+        inset-inline: calc(100% + .6rem) auto;
+      }
+    }
+  }
+}
+
+/* Match current symbols only. Unknown variants and high-contrast mode use the stock glyphs. */
+@media (forced-colors: none) {
+  html[data-spotglass="on"] :is(
+    [class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]
+  ) button:is([class^="BaseSonataControlsDesktop_sonataButton__"], [class*=" BaseSonataControlsDesktop_sonataButton__"]) svg {
+    &:has(> use:is([*|href*="#play_"], [*|href$="#play"], [*|href*="#playFilled"])) {
+      --sg-transport-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM9.2 7.5v9a.7.7 0 0 0 1.1.6l6.4-4.5a.7.7 0 0 0 0-1.2l-6.4-4.5a.7.7 0 0 0-1.1.6Z'/%3E%3C/svg%3E");
+      --sg-transport-size: 100%;
+    }
+
+    &:has(> use:is([*|href*="#pause_"], [*|href$="#pause"], [*|href*="#pauseFilled"])) {
+      --sg-transport-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm-3 6.2h1.5a.6.6 0 0 1 .6.6v8.4a.6.6 0 0 1-.6.6H9a.6.6 0 0 1-.6-.6V7.8a.6.6 0 0 1 .6-.6Zm4.5 0H15a.6.6 0 0 1 .6.6v8.4a.6.6 0 0 1-.6.6h-1.5a.6.6 0 0 1-.6-.6V7.8a.6.6 0 0 1 .6-.6Z'/%3E%3C/svg%3E");
+      --sg-transport-size: 100%;
+    }
+
+    &:has(> use:is([*|href*="#previous_"], [*|href$="#previous"])) {
+      --sg-transport-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h2.5v14H4zm15.5 0v14L8 12z'/%3E%3C/svg%3E");
+    }
+
+    &:has(> use:is([*|href*="#next_"], [*|href$="#next"])) {
+      --sg-transport-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.5 5H20v14h-2.5zM4.5 5v14L16 12z'/%3E%3C/svg%3E");
+    }
+
+    &:has(> use:is(
+      [*|href*="#play_"], [*|href$="#play"], [*|href*="#playFilled"],
+      [*|href*="#pause_"], [*|href$="#pause"], [*|href*="#pauseFilled"],
+      [*|href*="#previous_"], [*|href$="#previous"], [*|href*="#next_"], [*|href$="#next"]
+    )) {
+      background-color: #f4f4f4;
+      mask: var(--sg-transport-icon) center / var(--sg-transport-size, 90%) no-repeat;
+
+      & > use { opacity: 0; }
+    }
+  }
+}
+
+/* Secondary controls follow the native enabled, active and hover colors. */
+@media (forced-colors: none) {
+  html[data-spotglass="on"] :is([class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]) button svg {
+    &:has(> use:is([*|href*="#shuffle_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M3 6h3c4 0 6 12 10 12h4m-3-3 3 3-3 3M3 18h3c1.6 0 3-1.7 4.1-3.6m3.8-5C15 7.3 16 6 17.5 6H20m-3-3 3 3-3 3'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#repeat_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M4 10V9a4 4 0 0 1 4-4h11m-3-3 3 3-3 3M20 14v1a4 4 0 0 1-4 4H5m3-3-3 3 3 3'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#repeat_one_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M4 10V9a4 4 0 0 1 4-4h11m-3-3 3 3-3 3M20 14v1a4 4 0 0 1-4 4H5m3-3-3 3 3 3M10.5 11l2-1.5V15'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#like_"], [*|href*="#likeVariant_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M12 20 4.3 12.6C-.3 7.8 5.7 1.4 10.3 5.8L12 7.4l1.7-1.6c4.6-4.4 10.6 2 6 6.8Z'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#liked_"], [*|href*="#likedVariant_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 20 4.3 12.6C-.3 7.8 5.7 1.4 10.3 5.8L12 7.4l1.7-1.6c4.6-4.4 10.6 2 6 6.8Z'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#dislike_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12h8'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#disliked_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-5 9h10v2H7Z'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#lyrics_"], [*|href*="#syncLyrics_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M10 13.6a4 4 0 0 1 0-5.7l3.8-3.8a4 4 0 0 1 5.7 5.7l-3.8 3.8a4 4 0 0 1-5.7 0Zm-.4-4.9 5.7 5.7m-6.8-1.8L3.4 19l1.6 1.6 6.4-5.1'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#cast_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M3 14V5h16v5M3 18h8m4-6h5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Zm2 6.5h1'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#playQueue_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M3.5 4.5h17v5h-17zm0 10h17m-17 5h12'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#download_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M12 3v12m-4.5-4.5L12 15l4.5-4.5M4.5 16v3.5h15V16'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#downloaded_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0Zm4.5 0 3 3 6-6'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#volume_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M3 9h4l5-4v14l-5-4H3Zm12-1a5.5 5.5 0 0 1 0 8m2.8-11a9.4 9.4 0 0 1 0 14'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#volumeOff_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M3 9h4l5-4v14l-5-4H3Zm13 .5 5 5m0-5-5 5'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#more_"], [*|href*="#moreOutlined_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M6 10.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Zm6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Zm6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Z'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#fullscreen_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#rewindBackwards_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M7 6h6a7 7 0 1 1-6.5 9M9.5 2.5 6 6l3.5 3.5'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is([*|href*="#rewindForward_"])) {
+      --sg-action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M17 6h-6a7 7 0 1 0 6.5 9m-3-12.5L18 6l-3.5 3.5'/%3E%3C/svg%3E");
+    }
+    &:has(> use:is(
+      [*|href*="#shuffle_"], [*|href*="#repeat_"], [*|href*="#repeat_one_"],
+      [*|href*="#like_"], [*|href*="#likeVariant_"], [*|href*="#liked_"],
+      [*|href*="#likedVariant_"], [*|href*="#dislike_"], [*|href*="#disliked_"],
+      [*|href*="#lyrics_"], [*|href*="#syncLyrics_"], [*|href*="#cast_"],
+      [*|href*="#playQueue_"], [*|href*="#download_"], [*|href*="#downloaded_"],
+      [*|href*="#volume_"], [*|href*="#volumeOff_"], [*|href*="#more_"],
+      [*|href*="#moreOutlined_"], [*|href*="#fullscreen_"], [*|href*="#rewindBackwards_"],
+      [*|href*="#rewindForward_"]
+    )) {
+      mask: var(--sg-action-icon) center / 94% no-repeat;
+      background-color: currentColor;
+      & > use { opacity: 0; }
+    }
+  }
+  html[data-spotglass="on"] :is([class^="PlayerBarDesktopWithBackgroundProgressBar_root__"], [class*=" PlayerBarDesktopWithBackgroundProgressBar_root__"]) button:is([aria-label="Настройки звука"], [aria-label="Sound settings"], [title="Настройки звука"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    &::before {
+      content: "";
+      display: block;
+      width: 14px;
+      height: 14px;
+      flex: none;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' d='M5 5v6m0 4v4m7-14v2m0 4v8m7-14v8m0 4v2M2 11h6m1-4h6m1 6h6'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+}

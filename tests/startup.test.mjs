@@ -17,5 +17,13 @@ test('initial RPC failures do not prevent startup; subsequent events restore sta
  assert.ok(bridge);assert.equal(bridge.getCurrentTrack(),undefined);assert.equal(bridge.getQueueSnapshot().items.length,0);
  playerChanged({track:{id:'42'},isPlaying:true});queueChanged({items:[{id:'42'}],currentIndex:0});
  assert.equal(bridge.getCurrentTrack().id,'42');assert.equal(bridge.getQueueSnapshot().items.length,1);
+ let renders=0;
+ const stop=bridge.onCurrentTrackChange(()=>renders++);
+ for(let position=0;position<300;position++)playerChanged({track:{id:'42'},progress:position});
+ assert.equal(bridge.getProgress(),299);
+ assert.equal(renders,0,'progress-only snapshots must not update track UI');
+ playerChanged({track:{id:'42',title:'Updated title'},progress:300});
+ assert.equal(renders,1,'a late track metadata update must reach the UI');
+ stop();
  for(const fn of cleanups)fn();
 });

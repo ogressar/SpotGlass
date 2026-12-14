@@ -36,16 +36,10 @@ export const settings = defineAddonSettings([{title:"SpotGlass",items:{
     "description": "Запуск Моей волны на странице рекомендаций без перехода на другую страницу.",
     "default": true
   },
-  "hideAds": {
-    "type": "boolean",
-    "name": "Скрывать рекламные баннеры",
-    "description": "Скрыть визуальные рекламные и промоблоки.",
-    "default": true
-  },
   "lrclib": {
     "type": "boolean",
     "name": "Тексты из LRCLIB",
     "description": "Запасной источник текстов. Название, исполнители, альбом и длительность трека отправляются на lrclib.net, если штатный текст недоступен.",
-    "default": true
+    "default": false
   }
 }}] as const)
